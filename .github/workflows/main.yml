@@ -1,0 +1,43 @@
+name: Build TouchBoost IPA
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar XcodeGen e gerar projeto
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Compilar aplicativo iOS (Sem assinatura)
+        run: |
+          xcodebuild \
+            -project TouchBoost.xcodeproj \
+            -scheme TouchBoost \
+            -sdk iphoneos \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: Empacotar arquivo .ipa
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/TouchBoost.app Payload/
+          zip -r TouchBoost.ipa Payload
+
+      - name: Disponibilizar .ipa para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: TouchBoost-IPA
+          path: TouchBoost.ipa
