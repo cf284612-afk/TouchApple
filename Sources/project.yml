@@ -1,0 +1,19 @@
+name: TouchBoost
+options:
+  bundleIdPrefix: com.local.touchboost
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  TouchBoost:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+    settings:
+      base:
+        INFOPLIST_FILE: Sources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.local.touchboost.app
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: "NO"
+        CODE_SIGNING_ALLOWED: "NO"
