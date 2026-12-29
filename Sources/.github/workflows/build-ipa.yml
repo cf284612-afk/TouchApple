@@ -1,0 +1,14 @@
+name: Build TouchBoost IPA
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen generate
+      - run: xcodebuild -project TouchBoost.xcodeproj -scheme TouchBoost -sdk iphoneos -configuration Release -derivedDataPath out CODE_SIGNING_ALLOWED=NO
+      - run: mkdir Payload && cp -r out/Build/Products/Release-iphoneos/TouchBoost.app Payload/ && zip -r TouchBoost.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TouchBoost-IPA
+          path: TouchBoost.ipa
